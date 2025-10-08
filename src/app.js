@@ -1,9 +1,8 @@
 import express from "express";
+import morgan from "morgan";
 import routes from "./routes";
 import { runWithRequestContext } from "./logger/requestContext";
-import { getLogger } from "./logger/contextLogger";
-import morgan from "morgan";
-import config from "./config";
+import { getAsyncLogger } from "./logger/asyncLogger";
 
 const app = express();
 const log = getLogger("App");
@@ -23,7 +22,4 @@ app.use((err, req, res, next) => {
     res.status(500).json({ error: 'Internal Server Error' });
 });
 
-const PORT = config.port;
-app.listen(PORT, () => {
-  log.info(`Server started on port ${PORT}`);
-});
+export default app;
